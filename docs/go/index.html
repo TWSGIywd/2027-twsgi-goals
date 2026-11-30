@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名畫展宣傳連結 點擊看板</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#F4F3EF;--card:#fff;--fg:#1F2A37;--muted:#64708A;--line:#E2E0D8;--bar:#8A2E2E;--bar2:#D9B8B8;--zero:#C9CBD1;--chip:#EDE8DE}
+@media (prefers-color-scheme:dark){:root{--bg:#15181D;--card:#1D2127;--fg:#E8E6E1;--muted:#A3A8B2;--line:#2C313A;--bar:#E0948F;--bar2:#5C3A3A;--zero:#3A3F48;--chip:#2A2F38}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-size:15px;line-height:1.5}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:1.35rem;margin:0 0 4px}
+.meta{color:var(--muted);font-size:.85rem;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:.8rem;color:var(--muted)}.kpi .v{font-size:1.7rem;font-weight:700;line-height:1.2}
+h2{font-size:1.05rem;margin:28px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:4px 12px;font-size:.85rem;cursor:pointer;color:var(--fg)}
+.chip.on{background:var(--bar);color:#fff;border-color:var(--bar)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.row{display:grid;grid-template-columns:2.2em 7.5em 1fr 3.2em;align-items:center;gap:8px;padding:4px 0;font-size:.92rem}
+.row .n{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.row .c{color:var(--muted);font-size:.78rem;margin-left:4px}
+.row .b{height:14px;background:var(--bar);border-radius:3px;min-width:2px}
+.row .b.z{background:var(--zero);width:2px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row.zero .v{color:var(--muted);font-weight:400}
+.mrow{display:grid;grid-template-columns:1fr 6em 3.5em;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.mrow:last-child{border-bottom:0}
+.mrow .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .k{color:var(--muted);font-size:.8rem}
+.mrow .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+th{color:var(--muted);font-weight:600}
+tr.sub td{color:var(--muted);background:var(--chip)}
+tr.sub td:first-child{background:var(--chip)}
+.hint{color:var(--muted);font-size:.82rem;margin-top:8px}
+.err{color:#B42318}
+footer{margin-top:30px;color:var(--muted);font-size:.8rem}
+a{color:inherit}
+</style></head><body><main>
+<h1>2027 西洋名畫展 宣傳連結點擊看板</h1>
+<p class="meta" id="meta">讀取中…</p>
+<div class="kpis">
+  <div class="kpi"><div class="l">總點擊</div><div class="v" id="kTotal">–</div></div>
+  <div class="kpi"><div class="l">素材數</div><div class="v" id="kMats">–</div></div>
+  <div class="kpi"><div class="l">有點擊的區</div><div class="v" id="kRegs">–</div></div>
+  <div class="kpi"><div class="l">最近一次點擊</div><div class="v" id="kLast" style="font-size:1.1rem">–</div></div>
+</div>
+
+<h2>各區排行</h2>
+<div class="chips" id="chips"></div>
+<div class="card" id="rank"></div>
+<p class="hint">一次點開記一次，不去重。排在底下灰色的區是還沒有點擊。</p>
+
+<h2>各素材總計</h2>
+<div class="card" id="mats"></div>
+
+<h2>每日點擊（最近 30 天）</h2>
+<div class="card" id="daily"></div>
+
+<h2>區 × 素材</h2>
+<div class="card wrap" id="matrix"></div>
+
+<footer>資料來源：Apps Script 點擊紀錄（60 秒快取）。試算表「名畫展宣傳連結_點擊統計」有原始紀錄。</footer>
+</main>
+<script>
+const EXEC="https://script.google.com/macros/s/AKfycbxyA3P09rfaNdUxUeOCwYDpK6Dmgd_sgQswZOIucChcO1_HHaJkA_XyO7L_j2OHMnWtWw/exec";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D, sel="all";
+const $=id=>document.getElementById(id);
+
+async function load(){
+  try{
+    const r=await fetch(EXEC+"?stats=1&t="+Date.now(),{cache:"no-store"});
+    D=await r.json();
+  }catch(e){ $("meta").innerHTML='<span class="err">讀不到資料，請稍後重新整理。</span>'; return; }
+  D.regions=D.regions.filter(x=>x.on!==false);
+  render();
+}
+function counts(filter){
+  const byR={}, byM={}, byD={};
+  for(const [d,r,m,n] of D.rows){
+    if(filter!=="all" && m!==filter) continue;
+    byR[r]=(byR[r]||0)+n; byM[m]=(byM[m]||0)+n; byD[d]=(byD[d]||0)+n;
+  }
+  return {byR,byM,byD};
+}
+function render(){
+  const all=counts("all");
+  $("meta").textContent=`更新 ${D.updated}｜${D.regions.length} 區｜點擊=打開專屬連結的次數，記不到分享次數`;
+  $("kTotal").textContent=D.total;
+  $("kMats").textContent=D.materials.length;
+  $("kRegs").textContent=Object.keys(all.byR).filter(c=>D.regions.some(r=>r.code===c)).length+" / "+D.regions.length;
+  $("kLast").textContent=D.last||"尚無";
+  // chips
+  $("chips").innerHTML=[`<button class="chip ${sel==="all"?"on":""}" data-m="all">全部素材</button>`]
+    .concat(D.materials.map(m=>`<button class="chip ${sel===m.id?"on":""}" data-m="${esc(m.id)}" title="${esc(m.title)}">${esc(m.title.length>18?m.title.slice(0,18)+"…":m.title)}</button>`)).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel=b.dataset.m;render();});
+  // rank
+  const c=counts(sel);
+  const list=D.regions.map(r=>({...r,v:c.byR[r.code]||0})).sort((a,b)=>b.v-a.v);
+  const max=Math.max(1,...list.map(x=>x.v));
+  $("rank").innerHTML=list.map((r,i)=>`<div class="row ${r.v?"":"zero"}"><span class="n">${r.v?i+1:""}</span><span>${esc(r.name)}<span class="c">${esc(r.circle)}</span></span><div class="b ${r.v?"":"z"}" style="width:${r.v/max*100}%"></div><span class="v">${r.v}</span></div>`).join("");
+  // materials
+  const mm=[...D.materials].map(m=>({...m,v:all.byM[m.id]||0})).sort((a,b)=>b.v-a.v);
+  $("mats").innerHTML=mm.map(m=>`<div class="mrow"><div class="t"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a></div><div class="k">${esc(m.kind)}　${esc(m.published)}</div><div class="v">${m.v}</div></div>`).join("")||'<div class="hint">尚無素材</div>';
+  // daily
+  const days=[]; const today=new Date();
+  for(let i=29;i>=0;i--){const d=new Date(today); d.setDate(today.getDate()-i); days.push(d.toISOString().slice(0,10));}
+  const vals=days.map(d=>c.byD[d]||0), vmax=Math.max(1,...vals);
+  const W=1000,H=160,pad=24,bw=(W-pad*2)/30;
+  $("daily").innerHTML=`<svg viewBox="0 0 ${W} ${H+30}" role="img" aria-label="每日點擊">`+
+    vals.map((v,i)=>{const h=v/vmax*H; return `<rect x="${pad+i*bw+2}" y="${H-h}" width="${bw-4}" height="${h}" rx="3" fill="${v?"var(--bar)":"var(--zero)"}"><title>${days[i]}：${v}</title></rect>`+(v?`<text x="${pad+i*bw+bw/2}" y="${H-h-4}" font-size="11" text-anchor="middle" fill="var(--muted)">${v}</text>`:"");}).join("")+
+    days.map((d,i)=>i%5===0?`<text x="${pad+i*bw+bw/2}" y="${H+18}" font-size="11" text-anchor="middle" fill="var(--muted)">${d.slice(5)}</text>`:"").join("")+`</svg>`;
+  // matrix
+  const cols=D.materials;
+  const cell={}; for(const [d,r,m,n] of D.rows){cell[r+"|"+m]=(cell[r+"|"+m]||0)+n;}
+  let html=`<table><tr><th>區</th>${cols.map(m=>`<th title="${esc(m.title)}">${esc(m.id)}</th>`).join("")}<th>合計</th></tr>`;
+  let circle=null, sub=null;
+  const flush=()=>{ if(sub) html+=`<tr class="sub"><td>${esc(circle)} 小計</td>${cols.map(m=>`<td>${sub[m.id]||0}</td>`).join("")}<td>${sub.t||0}</td></tr>`; };
+  for(const r of D.regions){
+    if(r.circle!==circle){ flush(); circle=r.circle; sub={}; }
+    let t=0; const tds=cols.map(m=>{const v=cell[r.code+"|"+m.id]||0; t+=v; sub[m.id]=(sub[m.id]||0)+v; return `<td>${v||""}</td>`;}).join("");
+    sub.t=(sub.t||0)+t;
+    html+=`<tr><td>${esc(r.name)}</td>${tds}<td>${t||""}</td></tr>`;
+  }
+  flush();
+  html+=`<tr class="sub"><td>全國</td>${cols.map(m=>`<td>${all.byM[m.id]||0}</td>`).join("")}<td>${D.total}</td></tr></table>`;
+  $("matrix").innerHTML=html+`<p class="hint">${cols.map(m=>`${esc(m.id)}＝${esc(m.title)}`).join("；")}</p>`;
+}
+load();
+</script></body></html>
