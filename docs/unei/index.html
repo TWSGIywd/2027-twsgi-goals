@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>2027 青年部運營指導會</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&family=Montserrat:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1D2B3A; --ink2:#4B5A6B; --mute:#8A96A3; --paper:#F7F4EE; --line:#E3DDD2;
+  --blue:#1E7BE6; --sky:#29B3F0; --coral:#FF6B4A; --sun:#FFB320; --green:#1FB57A; --violet:#7B5CFF; --pink:#FF6FA8;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; --serif:"Noto Serif TC","Songti TC",serif; --num:"Montserrat","Noto Sans TC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0F1722;overflow:hidden;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;overflow:hidden;background:var(--paper)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;z-index:2}
+.slide.on{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
+.solid{background:var(--paper)}
+[data-step]{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.9,.25,1.15)}
+.slide [data-step]:not(.in){opacity:0;transform:translateY(22px) scale(.97)}
+.kick{display:inline-block;background:var(--ink);color:#fff;font:900 24px/1 var(--sans);padding:11px 18px;border-radius:10px;letter-spacing:.12em;transform:skewX(-8deg)}
+.h2{margin:14px 0 0;font:900 60px/1.12 var(--sans);color:var(--ink);letter-spacing:.04em;transform:skewX(-8deg);transform-origin:left}
+.paperbg{background:radial-gradient(1000px 640px at 80% 10%,#fff 0,rgba(255,255,255,0) 60%),linear-gradient(180deg,#EEF6FB 0,var(--paper) 60%)}
+.hillfoot{position:absolute;left:0;right:0;bottom:0;height:250px;background:url(assets/mountain.jpg) center 88%/cover;-webkit-mask:linear-gradient(transparent,#000 75%);mask:linear-gradient(transparent,#000 75%);opacity:.5;filter:saturate(.7)}
+#prog{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--blue),var(--coral));transition:width .6s ease;z-index:50}
+#pno{position:absolute;right:26px;bottom:16px;font:800 italic 15px var(--num);color:rgba(29,43,58,.55);z-index:50;letter-spacing:.06em}
+#hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(15,23,34,.8);color:#fff;font:500 15px var(--sans);padding:9px 18px;border-radius:30px;transition:opacity .8s;z-index:99;pointer-events:none}
+body.shot *,body.shot *::before,body.shot *::after{transition:none!important;animation-delay:0s!important;animation-duration:.001s!important}
+
+/* hikers */
+.cl{position:absolute;width:34px;height:54px;margin:-52px 0 0 -17px;transition:left 1.6s cubic-bezier(.45,0,.2,1),top 1.6s cubic-bezier(.45,0,.2,1),opacity .6s,transform .6s;z-index:6}
+.cl svg{width:100%;height:100%;overflow:visible;animation:bob .55s ease-in-out infinite alternate}
+.cl.rest svg{animation:none}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-3px) rotate(3deg)}}
+.cl.hide{opacity:0;transform:scale(.4)}
+.cl.cheer svg{animation:cheer .5s ease-in-out infinite alternate}
+@keyframes cheer{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+
+/* ===== P1 cover ===== */
+#p1 .bg{position:absolute;inset:-3%;background:url(assets/mountain.jpg) center/cover;animation:kb 30s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-2%,1%)}}
+#p1 .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.62) 0,rgba(255,255,255,.3) 48%,rgba(255,255,255,0) 72%)}
+#p1 .logo{position:absolute;left:60px;top:50px;height:250px;opacity:0}
+#p1 .title{position:absolute;left:300px;top:60px;width:860px;opacity:0;filter:drop-shadow(0 10px 24px rgba(0,50,110,.22))}
+#p1.on .logo{animation:pop .9s .2s cubic-bezier(.2,.9,.25,1.2) forwards}
+#p1.on .title{animation:pop .9s .5s cubic-bezier(.2,.9,.25,1.2) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
+#p1 .band{position:absolute;left:330px;top:540px;display:flex;gap:14px;opacity:0}
+#p1.on .band{animation:pop .8s 1.1s forwards}
+#p1 .tag{background:var(--ink);color:#fff;font:900 44px/1 var(--sans);padding:20px 34px 22px;border-radius:14px;letter-spacing:.08em;transform:skewX(-8deg);box-shadow:0 10px 24px rgba(29,43,58,.25)}
+#p1 .tag b{color:var(--sun)}
+#p1 .tag2{background:#fff;color:var(--ink);font:900 32px/1 var(--sans);padding:16px 22px 17px;border-radius:14px;transform:skewX(-8deg);box-shadow:0 10px 24px rgba(29,43,58,.18)}
+#p1 .rib{position:absolute;left:84px;top:540px;background:linear-gradient(100deg,var(--blue),var(--sky));color:#fff;border-radius:16px;padding:16px 26px;font:900 34px/1.3 var(--sans);transform:skewX(-8deg);box-shadow:0 14px 30px rgba(30,123,230,.35)}
+#p1 .rib b{color:var(--sun)}
+
+/* ===== P2 numbers ===== */
+#p2 .row{position:absolute;left:0;right:0;text-align:center;font:900 italic 150px/1 var(--num);color:var(--ink);letter-spacing:.02em}
+#p2 .r1{top:170px}#p2 .r2{top:400px}
+#p2 .eq{color:var(--coral)}
+#p2 .big11{position:absolute;left:0;right:0;top:300px;text-align:center;font:900 italic 300px/1 var(--num);color:var(--blue)}
+#p2 .big11 span{display:inline-block;transition:transform 1s cubic-bezier(.2,.9,.25,1.2),color .8s}
+#p2 .big11{display:flex;justify-content:center;align-items:center}
+#p2 .big11 .pl{display:inline-block;width:0;opacity:0;text-align:center;color:var(--coral);transition:width 1s cubic-bezier(.2,.9,.25,1.2),opacity .6s .4s}
+#p2.split .big11 .pl{width:260px;opacity:1}
+#p2.split .r1,#p2.split .r2{opacity:0;transition:opacity .5s}
+#p2.split .big11 .o{animation:hop .9s cubic-bezier(.3,1.6,.5,1) infinite alternate}
+#p2.split .big11 .o:last-child{animation-delay:.45s;color:var(--coral)}
+#p2.split .big11 .pl{animation:spin 1s .3s cubic-bezier(.2,.9,.25,1.4) both;color:var(--sun)}
+@keyframes hop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-28px) rotate(4deg)}}
+@keyframes spin{from{transform:rotate(-180deg) scale(.2)}to{transform:none}}
+
+/* ===== P3 ===== */
+#p3 .q{position:absolute;left:0;right:0;top:130px;text-align:center;font:900 italic 170px/1 var(--num)}
+#p3 .q .two{position:relative;display:inline-block;color:var(--mute)}
+#p3 .q .two::after{content:"";position:absolute;left:-14px;right:-14px;top:52%;height:16px;background:var(--coral);border-radius:8px;transform:scaleX(0) rotate(-12deg);transition:transform .6s .1s}
+#p3.st1 .q .two::after{transform:scaleX(1) rotate(-12deg)}
+#p3 .eleven{position:absolute;left:0;right:0;top:340px;text-align:center;font:900 italic 200px/1 var(--num);color:var(--blue)}
+#p3 .pair{position:absolute;left:50%;top:620px;width:200px;height:120px;margin-left:-100px}
+#p3 .pair .cl{width:56px;height:88px;margin:-86px 0 0 -28px}
+#p3 .cap{position:absolute;left:0;right:0;bottom:110px;text-align:center;font:900 46px/1.3 var(--sans);letter-spacing:.06em}
+#p3 .cap b{color:var(--coral)}
+
+.bgimg{position:absolute;inset:0;background:center/cover;animation:kb 26s ease-in-out infinite alternate}
+#p3 .pairtxt{position:absolute;left:80px;top:70px}
+#p3 .pairtxt .a{font:900 italic 150px/1 var(--num);color:var(--blue);text-shadow:0 6px 0 #fff,0 10px 30px rgba(0,40,100,.25)}
+#p3 .pairtxt .b{margin-top:14px;display:inline-block;background:rgba(255,255,255,.93);border-radius:18px;padding:16px 28px;font:900 56px/1.2 var(--sans);letter-spacing:.06em;transform:skewX(-8deg);box-shadow:0 14px 34px rgba(20,40,70,.18)}
+/* ===== quotes ===== */
+.qwrap{position:absolute;left:110px;right:110px;top:90px}
+.quote{position:relative;background:#fff;border-radius:22px;padding:34px 46px 30px 90px;box-shadow:0 14px 40px rgba(20,40,70,.12);margin-bottom:26px}
+.quote::before{content:"「";position:absolute;left:26px;top:16px;font:900 90px/1 var(--serif);color:var(--coral);opacity:.85}
+.quote p{margin:0;font:700 34px/1.6 var(--serif);color:var(--ink);letter-spacing:.02em}
+.quote .src{margin-top:14px;text-align:right;font:700 21px/1.4 var(--sans);color:var(--ink2)}
+.quote .src b{color:var(--ink)}
+.quote.s p{font-size:34px}
+.quote .hl{background:linear-gradient(transparent 60%,rgba(255,179,32,.45) 60%)}
+.bq{position:absolute;left:170px;right:170px;top:0;bottom:120px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.bq p{margin:0;font:900 64px/1.6 var(--serif);letter-spacing:.04em;color:var(--ink)}
+.bq.s p{font-size:46px;line-height:1.75;text-align:left}
+.bq p b{color:var(--coral)}
+.bq .src{margin-top:40px;font:700 30px var(--sans);color:var(--ink2);letter-spacing:.08em;text-align:right}
+#p4 .take{position:absolute;left:0;right:0;bottom:90px;text-align:center;font:900 40px/1.4 var(--sans);letter-spacing:.04em}
+#p4 .take b{color:var(--blue)}
+
+/* ===== P5 slogan ===== */
+#p5 .bg{position:absolute;inset:0;background:url(assets/mountain.jpg) center/cover;filter:saturate(.8) brightness(.9)}
+#p5 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,55,.1),rgba(15,30,55,.55))}
+#p5 .sl{position:absolute;left:0;right:0;top:380px;text-align:center;color:#fff;font:900 170px/1 var(--sans);letter-spacing:.08em;transform:skewX(-8deg);text-shadow:0 8px 0 var(--blue),0 18px 40px rgba(0,0,0,.4)}
+#p5 .sl .n{font-family:var(--num);color:var(--sun);text-shadow:0 8px 0 var(--coral),0 18px 40px rgba(0,0,0,.4)}
+#p5 .sub{position:absolute;left:0;right:0;top:250px;text-align:center;color:#fff;font:900 52px/1.4 var(--sans);letter-spacing:.2em;text-shadow:0 4px 14px rgba(0,0,0,.5)}
+
+/* ===== P6 ===== */
+#p6 .hd{position:absolute;left:80px;top:60px}
+#p6 .items{position:absolute;left:60px;right:60px;top:230px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+#p6 .it{background:#fff;border-radius:22px;padding:0 0 24px;overflow:hidden;text-align:center;box-shadow:0 12px 30px rgba(20,40,70,.12);border-bottom:10px solid var(--c)}
+#p6 .it img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#p6 .it .ic{width:92px;height:92px;margin:0 auto 16px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:900 italic 34px var(--num)}
+#p6 .it .t{font:900 40px/1.3 var(--sans);margin-top:16px;color:var(--ink)}
+#p6 .it .s{font:700 25px/1.45 var(--sans);color:var(--ink2);margin-top:6px}
+
+/* ===== trail layer ===== */
+#trail{position:absolute;inset:0;opacity:0;transition:opacity .7s;z-index:1}
+#trail.on{opacity:1}
+#trail .bg{position:absolute;inset:0;background:url(assets/mountain.jpg) center/100% 100%;filter:saturate(.62) brightness(1.04);transition:filter .8s}
+#trail .wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,244,238,.55),rgba(247,244,238,.28) 55%,rgba(247,244,238,.18));transition:background .8s}
+#trail.student .wash{background:linear-gradient(90deg,rgba(247,244,238,.6),rgba(247,244,238,.35))}
+#trail svg.path{position:absolute;inset:0;width:1600px;height:900px;overflow:visible}
+#trail .hd{position:absolute;left:56px;top:44px;z-index:5}
+#trail .hd .h2{font-size:54px;text-shadow:0 2px 0 #fff,0 0 22px rgba(255,255,255,.9)}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:5px solid #fff;background:var(--blue);color:var(--coral);box-shadow:0 4px 12px rgba(0,0,0,.25);transform:scale(0);transition:transform .6s cubic-bezier(.2,.9,.25,1.4),background .5s;z-index:4}
+.pin.in{transform:scale(1)}
+.pin.now{background:var(--coral)}
+.pin::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid currentColor;opacity:0}
+.pin.now::after{animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.6)}}
+#trail.student .pin{background:#A9CDF7;border-color:#EAF3FE}
+.card{position:absolute;background:#fff;border-radius:18px;padding:20px 28px 22px;box-shadow:0 16px 40px rgba(20,40,70,.22);border-left:10px solid var(--coral);opacity:0;transform:translateY(16px) scale(.94);transform-origin:left top;transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.25,1.2),padding .5s,box-shadow .5s,border-color .5s;z-index:5}
+.card.in{opacity:1;transform:none}
+.card .m{font:900 italic 48px/1 var(--num);color:var(--coral);transition:font-size .5s,color .5s}
+.card .m small{font:900 28px var(--sans);font-style:normal;margin-left:2px}
+.card .t{font:900 40px/1.2 var(--sans);color:var(--ink);margin-top:6px;letter-spacing:.03em;transition:font-size .5s}
+.card .pts{margin:12px 0 0;padding:0;list-style:none}
+.card .pts li{font:700 27px/1.45 var(--sans);color:var(--ink);padding-left:26px;position:relative;transition:color .5s,background .5s}
+.card .pts li::before{content:"";position:absolute;left:3px;top:.62em;width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.card .pts li.note{font-size:22px;color:var(--ink2);margin-top:6px;padding-left:26px}
+.card .pts li.note::before{background:var(--mute)}
+.card .pts li.hl{background:linear-gradient(transparent 58%,rgba(255,179,32,.5) 58%)}
+.card.sm .t{font-size:36px}
+.card.past{padding:9px 16px 10px 14px;border-left:6px solid var(--blue);box-shadow:0 6px 16px rgba(20,40,70,.14)}
+.card.past .m{font-size:26px;color:var(--blue)}.card.past .m small{font-size:17px}
+.card.past .t{font-size:22px;margin-top:2px}
+.card.past .pts{display:none}
+#trail.student .card.past{opacity:.55;border-left-color:#A9CDF7;background:#F3F8FE;box-shadow:none}
+#trail.student .card.past .m{color:#7FB2EE}
+#trail.student .card.past .t{color:#6E8FB5}
+#trail.student #trDone{stroke:#D6E8FC}
+.tease{position:absolute;opacity:0;transition:.6s;font:900 24px/1.2 var(--sans);color:var(--ink);background:rgba(255,255,255,.92);border:3px dashed var(--coral);border-radius:14px;padding:12px 16px;z-index:5}
+.tease.in{opacity:1}
+.flower{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;transform:scale(0) rotate(-40deg);transition:transform .7s cubic-bezier(.2,.9,.25,1.5);z-index:3}
+.flower.in{transform:scale(1) rotate(0)}
+/* student tags */
+.legend{position:absolute;left:60px;top:170px;display:flex;gap:10px;z-index:6}
+.legend span{font:900 20px/1 var(--sans);color:#fff;background:var(--c);padding:8px 12px;border-radius:8px;opacity:.35;transition:opacity .5s}
+.legend span.on{opacity:1}
+.stag{position:absolute;z-index:6;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.25,1.25)}
+.stag.in{opacity:1;transform:none}
+.stag .bx{background:#fff;border-left:9px solid var(--c);border-radius:14px;padding:10px 16px 11px;box-shadow:0 10px 26px rgba(20,40,70,.2);white-space:nowrap;transition:.5s}
+.stag .bx .mm{font:900 italic 26px/1 var(--num);color:var(--c)}
+.stag .bx .mm small{font:900 17px var(--sans);font-style:normal}
+.stag .bx .tt{font:900 27px/1.25 var(--sans);margin-top:4px}
+.stag.prev{opacity:.5;transform:scale(.78);transform-origin:left top}
+.stag.prev .bx{box-shadow:none}
+.sdot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:5;transform:scale(0);transition:transform .5s cubic-bezier(.2,.9,.25,1.4)}
+.sdot.in{transform:scale(1)}
+
+/* ===== P8 kondan ===== */
+#p8 .hd{position:absolute;left:70px;top:58px}
+#p8 .hd .m{font:900 italic 50px/1 var(--num);color:var(--coral)}
+#p8 .hd .h2{font-size:66px;margin-top:6px}
+#p8 .hd .note{display:inline-block;margin-top:16px;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:9px 15px;font:900 24px/1 var(--sans)}
+#p8 .roles{position:absolute;left:70px;top:330px;width:500px;display:flex;flex-direction:column;gap:18px}
+#p8 .role{background:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 10px 28px rgba(20,40,70,.12);display:flex;gap:16px;align-items:center}
+#p8 .role .b{flex:none;width:80px;height:80px;border-radius:18px;display:grid;place-items:center;color:#fff;font:900 22px/1.15 var(--sans);text-align:center}
+#p8 .role .x{font:900 34px/1.2 var(--sans)}
+#p8 .goal{background:var(--ink);color:#fff;border-radius:18px;padding:18px 24px;font:900 32px/1.35 var(--sans)}
+#p8 .goal b{color:var(--sun);font:900 italic 50px/1 var(--num);margin:0 4px;vertical-align:-5px}
+#p8 .net{position:absolute;left:560px;top:120px;width:1000px;height:740px}
+#p8 .hub{position:absolute;left:500px;top:370px;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#FFF3D6 40%,#FFD27A 100%);box-shadow:0 0 0 10px rgba(255,179,32,.18),0 20px 50px rgba(255,140,40,.35);display:grid;place-items:center;text-align:center;font:900 34px/1.25 var(--sans);transition:box-shadow 1s}
+#p8.glow .hub{box-shadow:0 0 0 18px rgba(255,179,32,.25),0 0 120px 40px rgba(255,190,60,.55)}
+#p8 .br{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#fff;border:5px solid var(--blue);display:grid;place-items:center;font:900 23px var(--sans);box-shadow:0 8px 22px rgba(20,40,70,.14);transform:scale(0);transition:transform .6s cubic-bezier(.2,.9,.25,1.4)}
+#p8 .br.in{transform:scale(1)}
+#p8 .dot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.85),0 4px 10px rgba(0,0,0,.2)}
+#p8 .bubble{position:absolute;left:700px;top:40px;background:#fff;border-radius:26px;padding:20px 30px;font:900 42px/1.2 var(--sans);color:var(--coral);box-shadow:0 16px 40px rgba(255,107,74,.3)}
+#p8 .bubble::after{content:"";position:absolute;left:120px;bottom:-22px;border:14px solid transparent;border-top:22px solid #fff;border-bottom:0}
+
+/* ===== P9 exhibition ===== */
+#p9 .hd{position:absolute;left:90px;top:60px;right:90px}
+#p9 .hd .h2{font-size:60px}
+#p9 .tl{position:absolute;left:90px;right:90px;top:220px;height:210px}
+#p9 .axis{position:absolute;left:0;right:0;top:150px;height:4px;background:var(--line)}
+#p9 .mo{position:absolute;top:162px;transform:translateX(-50%);font:900 italic 26px var(--num);color:var(--ink2)}
+#p9 .mo small{font:900 15px var(--sans);font-style:normal}
+#p9 .bar{position:absolute;height:120px;top:20px;border-radius:16px;color:#fff;padding:12px 20px;box-shadow:0 12px 28px rgba(20,40,70,.18)}
+#p9 .bar .a{font:900 36px/1.15 var(--sans)}
+#p9 .bar .b{font:900 italic 32px/1.3 var(--num);opacity:.98;margin-top:8px}
+#p9 .bar .b small{font:700 18px var(--sans);font-style:normal}
+#p9 .pk{position:absolute;left:90px;right:90px;top:450px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#p9 .box{background:#fff;border-radius:20px;padding:20px 26px;box-shadow:0 10px 28px rgba(20,40,70,.1)}
+#p9 .box h3{margin:0 0 10px;font:900 34px/1.2 var(--sans);display:flex;align-items:center;gap:10px}
+#p9 .box h3 i{font-style:normal;background:var(--ink);color:#fff;font-size:18px;padding:5px 10px;border-radius:7px}
+#p9 .box table{border-collapse:collapse;width:100%}
+#p9 .box td{font:700 30px/1.5 var(--sans);padding:4px 0;vertical-align:top}
+#p9 .box td:first-child{color:var(--ink2);white-space:nowrap;padding-right:22px}
+#p9 .box td b{color:var(--coral)}
+#p9 .lect{position:absolute;left:90px;right:90px;bottom:40px;background:var(--ink);color:#fff;border-radius:18px;padding:16px 26px;font:900 30px/1.4 var(--sans);display:flex;gap:26px;align-items:center}
+#p9 .lect b{color:var(--sun)}
+#p9 .lect small{font:700 22px var(--sans);opacity:.85}
+
+/* ===== P10 you ===== */
+#p10 .you{position:absolute;font:900 var(--s) var(--sans);color:var(--c);transform:scale(0) rotate(var(--r));transition:transform .5s cubic-bezier(.2,.9,.25,1.6),left 1s cubic-bezier(.5,0,.2,1),top 1s cubic-bezier(.5,0,.2,1),opacity .8s}
+#p10.st0 .you{transform:scale(1) rotate(var(--r))}
+#p10.st1 .you{left:790px!important;top:430px!important;opacity:0;transform:scale(.3)}
+#p10 .goal{position:absolute;left:50%;top:400px;transform:translate(-50%,0) scale(.6);opacity:0;background:var(--coral);color:#fff;border-radius:26px;padding:26px 46px;font:900 64px/1.2 var(--sans);text-align:center;transition:.8s .6s cubic-bezier(.2,.9,.25,1.3);box-shadow:0 20px 50px rgba(255,107,74,.4)}
+#p10 .goal small{display:block;font:900 30px/1.4 var(--sans);opacity:.95}
+#p10.st1 .goal{opacity:1;transform:translate(-50%,0) scale(1)}
+#p10 .top{position:absolute;left:0;right:0;top:80px;text-align:center;font:900 40px/1.4 var(--sans)}
+
+#p10 .hd10{position:absolute;left:80px;top:60px}
+#p10 .srcn{position:absolute;left:90px;width:500px;height:96px;margin-top:-48px;background:#fff;border-radius:20px;border-left:12px solid var(--c);box-shadow:0 10px 28px rgba(20,40,70,.12);display:flex;align-items:center;padding:0 26px;font:900 38px/1.2 var(--sans);opacity:0;transform:translateX(-30px);transition:.6s cubic-bezier(.2,.9,.25,1.2)}
+#p10 .srcn.in{opacity:1;transform:none}
+#p10 .srcn.me{background:var(--ink);color:#fff}
+#p10 .srcn.me b{color:var(--sun)}
+#p10 .hub10{position:absolute;left:1050px;top:420px;width:400px;height:400px;margin:-200px 0 0 -100px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#FFE7DF 45%,#FF9E85 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 12px rgba(255,107,74,.15),0 24px 60px rgba(255,107,74,.35);transform:scale(.85);opacity:.35;transition:.8s cubic-bezier(.2,.9,.25,1.3)}
+#p10.st1 .hub10,#p10.st2 .hub10{transform:none;opacity:1;box-shadow:0 0 0 18px rgba(255,107,74,.22),0 0 120px 30px rgba(255,140,100,.5)}
+#p10 .hub10 .m{font:900 italic 46px/1 var(--num);color:var(--coral)}
+#p10 .hub10 .t{font:900 56px/1.2 var(--sans);margin-top:8px}
+#p10 .hub10 .s{font:900 28px/1.4 var(--sans);color:var(--ink2);margin-top:8px}
+#p10 .ask10{position:absolute;left:90px;right:90px;bottom:40px;background:var(--sky);color:#fff;border-radius:18px;padding:18px 28px;font:900 32px/1.35 var(--sans);box-shadow:0 12px 30px rgba(41,179,240,.35);z-index:3}
+#p10 .ask10 b{color:var(--ink)}
+#p10 .d10{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.85);opacity:0}
+/* ===== P11 quote clean ===== */
+#p11 .q{position:absolute;left:150px;right:150px;top:0;bottom:120px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+#p11 .q p{margin:0;font:900 70px/1.6 var(--serif);letter-spacing:.04em}
+#p11 .q p b{color:var(--coral)}
+#p11 .q .src{margin-top:40px;font:700 30px var(--sans);color:var(--ink2);letter-spacing:.1em;text-align:right;padding-right:120px}
+#p11 .lead{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:900 34px/1.5 var(--sans);color:var(--ink)}
+#p11 .lead b{color:var(--green)}
+
+/* ===== P13 統監 ===== */
+#p13 .hd{position:absolute;left:90px;top:50px}
+#p13 .cards{position:absolute;left:90px;right:90px;top:210px;display:grid;grid-template-columns:1fr 1fr;gap:30px;z-index:2}
+#p13 .c{background:#fff;border-radius:22px;padding:22px 30px;box-shadow:0 12px 32px rgba(20,40,70,.12);border-top:10px solid var(--c)}
+#p13 .c .m{font:900 italic 44px/1 var(--num);color:var(--c)}
+#p13 .c .m small{font:900 26px var(--sans);font-style:normal}
+#p13 .c .t{font:900 40px/1.3 var(--sans);margin-top:8px}
+#p13 .c .s{font:700 26px/1.55 var(--sans);color:var(--ink2);margin-top:12px}
+#p13 .grads{position:absolute;left:0;right:0;bottom:0;height:470px;background:url(assets/grads.jpg) center 78%/cover;-webkit-mask:linear-gradient(transparent 0,#000 30%);mask:linear-gradient(transparent 0,#000 30%)}
+#p13 .chain{position:absolute;left:90px;right:90px;bottom:90px;height:120px}
+#p13 .chain svg{width:100%;height:100%;overflow:visible}
+#p13 .chain .lbl{position:absolute;right:0;top:-40px;font:900 30px var(--sans);color:var(--green)}
+
+/* ===== P14 recap timeline ===== */
+#p14 .hd{position:absolute;left:70px;top:46px}
+#p14 .hd .h2{font-size:48px}
+#p14 .grid{position:absolute;left:70px;right:50px;top:170px;bottom:46px}
+#p14 .mh{position:absolute;top:0;height:40px;text-align:center;font:900 italic 24px/40px var(--num);color:var(--ink2);border-radius:8px;transition:background .5s,color .5s}
+#p14 .mh small{font:900 16px var(--sans);font-style:normal}
+#p14 .mh.on{background:var(--ink);color:#fff}
+#p14 .rl{position:absolute;left:0;width:170px;font:900 25px/1.2 var(--sans);display:flex;align-items:center;border-left:8px solid var(--c);padding-left:12px}
+#p14 .vline{position:absolute;top:46px;bottom:0;width:1px;background:var(--line)}
+#p14 .ev{position:absolute;border-radius:12px;background:var(--c);color:#fff;padding:7px 10px;font:900 21px/1.25 var(--sans);box-shadow:0 6px 16px rgba(20,40,70,.15);opacity:.12;transition:opacity .5s,transform .5s;display:flex;align-items:center;justify-content:center;text-align:center}
+#p14 .ev.soft{background:#fff;color:var(--ink);border:3px solid var(--c)}
+#p14 .ev.in{opacity:1}
+#p14 .ev.now{transform:scale(1.04);box-shadow:0 10px 26px rgba(20,40,70,.28)}
+
+/* ===== P15 / P16 ===== */
+#p15 .bg,#p16 .bg{position:absolute;inset:0;background:url(assets/mountain.jpg) center/cover}
+#p15 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.1) 60%)}
+#p15 .title{position:absolute;left:50%;top:70px;width:760px;margin-left:-380px;filter:drop-shadow(0 10px 24px rgba(0,50,110,.25))}
+#p15 .line{position:absolute;left:0;right:0;bottom:120px;text-align:center}
+#p15 .line span{display:inline-block;background:rgba(255,255,255,.94);border-radius:20px;padding:20px 36px;font:900 40px/1.4 var(--sans);box-shadow:0 14px 36px rgba(20,40,70,.2)}
+#p15 .line b{color:var(--coral)}
+#p16 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,55,.05),rgba(15,30,55,.5))}
+#p16 .sl{position:absolute;left:0;right:0;top:300px;text-align:center;color:#fff;font:900 120px/1.1 var(--sans);letter-spacing:.06em;transform:skewX(-8deg);text-shadow:0 8px 0 var(--blue),0 18px 40px rgba(0,0,0,.4)}
+#p16 .sl .n{font-family:var(--num);color:var(--sun);text-shadow:0 8px 0 var(--coral),0 18px 40px rgba(0,0,0,.4)}
+#p16 .sl .v{color:var(--sun)}
+#p16 .confetti i{position:absolute;width:14px;height:22px;border-radius:3px;top:-40px;opacity:0}
+#p16.st1 .confetti i{animation:fall 3.2s linear forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(1000px) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="hiker" viewBox="-30 -72 60 76">
+    <rect x="-15" y="-50" width="13" height="22" rx="4" fill="currentColor"/>
+    <circle cx="3" cy="-60" r="8" fill="#1D2B3A"/>
+    <path d="M-4,-50 h14 a3,3 0 0 1 3,3 v20 h-20 v-20 a3,3 0 0 1 3,-3z" fill="#1D2B3A"/>
+    <path d="M-2,-28 l-6,26 M8,-28 l6,26" stroke="#1D2B3A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M13,-42 l8,42" stroke="#8a5a3c" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<!-- persistent trail layer -->
+<div id="trail">
+  <div class="bg"></div><div class="wash"></div>
+  <svg class="path" viewBox="0 0 1600 900"><path id="trDone" d="" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".95"/></svg>
+  <div class="hd"><span class="kick" id="trK">第一段</span><div class="h2" id="trH">兩年三倍擴大的登山路線</div></div>
+  <div class="legend" id="legend"></div>
+  <div id="flowers"></div><div id="pins"></div><div id="cards"></div><div id="stags"></div><div id="crew"></div>
+  <div class="tease" id="tease" style="left:560px;top:500px">預告：西洋名畫展 7月開展</div>
+</div>
+
+<!-- P1 -->
+<section class="slide" id="p1" data-steps="0" data-p="1">
+  <div class="bg"></div><div class="veil"></div>
+  <img class="logo" src="assets/logo65.png" alt="台灣廣布65週年">
+  <img class="title" src="assets/title2027.png" alt="2027 邁向創立100週年 勇躍前進之年">
+  <div class="band"><div class="tag">青年部<b>運營指導會</b></div></div>
+</section>
+
+<!-- P2 -->
+<section class="slide solid paperbg" id="p2" data-steps="4" data-p="2">
+  <div class="row r1" data-step="0"><span>65</span><span data-step="1"> → 6+5 <span class="eq">=</span> 11</span></div>
+  <div class="row r2" data-step="2"><span>2027</span><span data-step="3"> → 2+0+2+7 <span class="eq">=</span> 11</span></div>
+  <div class="big11" data-step="4"><span class="o">1</span><span class="pl">+</span><span class="o">1</span></div>
+</section>
+
+<!-- P3 pair -->
+<section class="slide" id="p3" data-steps="0" data-p="3">
+  <div class="bgimg" style="background-image:url(assets/pair.jpg)"></div>
+  <div class="pairtxt"><div class="a">1+1</div><div class="b">肩並肩，走得更遠</div></div>
+</section>
+
+<!-- P4 quote 1 -->
+<section class="slide solid paperbg" id="p4" data-steps="0" data-p="4">
+  <div class="hillfoot"></div>
+  <div class="bq"><p>能否和眼前的『一個人』<br><b>心意相通</b>呢？<br>一切就從這裡開始。</p><div class="src">—— 池田大作　《創造幸福與和平的智慧》</div></div>
+</section>
+<!-- P5 quote 2 -->
+<section class="slide solid paperbg" id="p4b" data-steps="0" data-p="5">
+  <div class="hillfoot"></div>
+  <div class="bq s"><p>就算談論信仰，對方未必馬上入信。儘管如此，還是要<b>鍥而不捨加深交流</b>，每天為對方的幸福祈求，<b>反覆對話</b>。只要撒下種子，精心培育，總有一天一定會開花結果，不必著急。</p><div class="src">—— 池田大作　《新・人間革命》第13卷</div></div>
+</section>
+
+<!-- P5 -->
+<section class="slide" id="p5" data-steps="0" data-p="6">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="sub">青年部 2027 唯一口號</div>
+  <div class="sl">勇躍前進 <span class="n">1+1</span></div>
+</section>
+
+<!-- P6 -->
+<section class="slide solid paperbg" id="p6" data-steps="5" data-p="7">
+  <div class="hd" data-step="0"><span class="kick">1+1</span><div class="h2">不只是數字，是每一個行動的開始</div></div>
+  <div class="items">
+    <div class="it" data-step="1" style="--c:var(--sun)"><img src="assets/chant.jpg" alt=""><div class="t">唱題</div><div class="s">昨天的自己<br>加上今天的決意</div></div>
+    <div class="it" data-step="2" style="--c:var(--coral)"><img src="assets/visit.jpg" alt=""><div class="t">家訪</div><div class="s">關心近況<br>一起訂定目標</div></div>
+    <div class="it" data-step="3" style="--c:var(--green)"><img src="assets/camp.jpg" alt=""><div class="t">人才培育</div><div class="s">學生部活動<br>一路相伴</div></div>
+    <div class="it" data-step="4" style="--c:var(--sky)"><img src="assets/talk.jpg" alt=""><div class="t">真誠對話</div><div class="s">同學・同事・鄰居</div></div>
+    <div class="it" data-step="5" style="--c:var(--violet)"><img src="assets/expo.jpg" alt=""><div class="t">邀約新朋友</div><div class="s">名畫展・新人活動</div></div>
+  </div>
+</section>
+
+<!-- P7a -->
+<section class="slide tr" id="p7a" data-steps="3" data-trail="a" data-p="8"></section>
+
+<!-- P8 -->
+<section class="slide solid paperbg" id="p8" data-steps="1" data-p="9">
+  <div class="hillfoot"></div>
+  <div class="hd" data-step="0"><div class="m">4、5月</div><div class="h2">本部新人懇談會</div><div class="note">4月座談會調整為單部活動</div></div>
+  <div class="roles">
+    <div class="role" data-step="0"><div class="b" style="background:var(--blue)">本部級<br>以上</div><div class="x">統籌運作</div></div>
+    <div class="role" data-step="0"><div class="b" style="background:var(--green)">支部長</div><div class="x">帶領支部夥伴</div></div>
+    <div class="goal" data-step="0">一個支部男女各挑戰邀約<b>2</b>位新朋友</div>
+  </div>
+  <div class="net" id="net"><div class="hub">本部<br>新人懇談會</div></div>
+  <div class="bubble" data-step="1">能來參加真是太好了！</div>
+</section>
+
+<!-- P7b -->
+<section class="slide tr" id="p7b" data-steps="2" data-trail="b" data-p="8"></section>
+
+<!-- P9 -->
+<section class="slide solid paperbg" id="p9" data-steps="3" data-p="10">
+  <div class="hd" data-step="0"><span class="kick">7月 – 2028年1月</span><div class="h2">西洋名畫400年─東京富士美術館典藏展</div></div>
+  <div class="tl" data-step="0" id="p9tl"></div>
+  <div class="pk" data-step="1">
+    <div class="box"><h3><i>配套</i>座談會各暫停一次</h3><table><tr><td>竹苗圈以北至花蓮區</td><td><b>8月</b>暫停</td></tr><tr><td>台中一圈以南至台東區</td><td><b>10月</b>暫停</td></tr></table></div>
+    <div class="box"><h3><i>配套</i>佛法講座舉辦月份</h3><table><tr><td>竹苗以北至花蓮</td><td><b>5月、10月</b></td></tr><tr><td>台中以南至台東</td><td><b>5月、7月</b></td></tr></table></div>
+  </div>
+  <div class="lect" data-step="3"><span>介紹素材陸續提供</span><span>｜</span><span><b>1月啟蒙講座</b>　1/16 桃園・彰化　1/17 高雄 <small>（有興趣的會員、新朋友都可參加）</small></span></div>
+  <div class="lect" data-step="2" style="bottom:122px;background:#fff;color:var(--ink);box-shadow:0 10px 28px rgba(20,40,70,.1)"><b style="color:var(--coral)">把握大展機會</b><span>邀朋友一起看展，自然打開話題</span></div>
+</section>
+
+<!-- P7c -->
+<section class="slide tr" id="p7c" data-steps="0" data-trail="c" data-p="8"></section>
+
+<!-- P10 sources -->
+<section class="slide solid paperbg" id="p10" data-steps="1" data-p="11">
+  <div class="hillfoot"></div>
+  <div class="hd10"><span class="kick">9、10月</span><div class="h2">上半年認識的新朋友，通通邀來</div></div>
+  <div id="src10"></div>
+  <div class="hub10"><div class="m">9、10月</div><div class="t">區新人友誼日</div><div class="s">一起擴大友情連帶</div></div>
+</section>
+
+<!-- P7d -->
+<section class="slide tr" id="p7d" data-steps="1" data-trail="d" data-p="8"></section>
+
+<!-- P11 -->
+<section class="slide solid paperbg" id="p11" data-steps="0" data-p="12">
+  <div class="hillfoot"></div>
+  <div class="q"><p>任何時代、國家、社會，<br>最重要、最根本的大事<br>都是<b>『人才』</b>。</p><div class="src">—— 池田大作</div></div>
+</section>
+
+<!-- P12 -->
+<section class="slide tr" id="p12" data-steps="6" data-trail="s" data-p="13"></section>
+
+<!-- P13 -->
+<section class="slide solid paperbg" id="p13" data-steps="1" data-p="14">
+  <div class="hd" data-step="0"><span class="kick">統監日</span><div class="h2">人生轉換期，一個也不漏地銜接</div></div>
+  <div class="cards">
+    <div class="c" data-step="0" style="--c:var(--green)"><div class="m">6<small>月</small></div><div class="t">暑期活動出發式暨區育才日</div><div class="s">國高中部統監</div></div>
+    <div class="c" data-step="1" style="--c:var(--blue)"><div class="m">6–8<small>月</small></div><div class="t">大研統監日</div><div class="s">整理畢業、升學、剛出社會的同學名單</div></div>
+  </div>
+  <div class="grads" data-step="1"></div>
+</section>
+
+<!-- P14 -->
+<section class="slide solid paperbg" id="p14" data-steps="7" data-p="15">
+  <div class="hd"><span class="kick">快速一覽</span><div class="h2">2027 登山路線</div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- P15 -->
+<section class="slide" id="p15" data-steps="0" data-p="16">
+  <div class="bg"></div><div class="veil"></div>
+  <img class="title" src="assets/title2027.png" alt="2027 邁向創立100週年 勇躍前進之年">
+  <div class="line"><span>任何形式的<b>「1+1」</b>都是廣布的實踐</span></div>
+</section>
+
+<!-- P16 -->
+<section class="slide" id="p16" data-steps="1" data-p="17">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="sl">勇躍前進 <span class="n">1+1</span><br><span class="v">勝利！</span></div>
+  <div class="confetti" id="confetti"></div>
+</section>
+
+<div id="prog"></div><div id="pno"></div>
+</div>
+<div id="hint">→ 或空白鍵：下一步　← ：上一步　F：全螢幕</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+/* ---------- engine ---------- */
+const stage=$('#stage');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+const slides=[...document.querySelectorAll('.slide')];let si=0,st=0;const hooks={};
+function render(instant){
+  slides.forEach((s,i)=>s.classList.toggle('on',i===si));
+  const s=slides[si];
+  s.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('in',st>=+e.dataset.step));
+  for(let k=0;k<=8;k++)s.classList.toggle('st'+k,st===k);
+  $('#trail').classList.toggle('on',s.classList.contains('tr'));
+  if(s.dataset.trail)trailState(s.dataset.trail,st,instant);
+  if(hooks[s.id])hooks[s.id](st,instant);
+  const n=+s.dataset.steps;
+  $('#prog').style.width=((si+(n?st/n:1)*.999)/slides.length*100)+'%';
+  $('#pno').textContent=`P${s.dataset.p||'?'} · ${st}/${n}`;
+}
+function next(){const m=+slides[si].dataset.steps;if(st<m)st++;else if(si<slides.length-1){si++;st=0}else return;render(false)}
+function prev(){if(st>0)st--;else if(si>0){si--;st=+slides[si].dataset.steps}else return;render(true)}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+stage.addEventListener('click',next);
+setTimeout(()=>$('#hint').style.opacity=0,4000);
+
+/* ---------- trail ---------- */
+const Y=900/893;
+const P=[[0,862],[150,832],[300,806],[450,770],[600,749],[760,726],[860,702],[880,691],[840,673],[740,656],[700,648],[760,633],[900,622],[1050,610],[1150,581],[1185,563],[1150,549],[1050,531],[900,501],[800,471],[790,463],[830,453],[950,431],[1100,406],[1250,376],[1320,351],[1300,341],[1200,319],[1080,291],[990,266],[1000,253],[1080,233],[1200,201],[1320,166],[1400,121]].map(([x,y])=>[x,y*Y]);
+function smooth(pts){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d}
+const done=$('#trDone');done.setAttribute('d',smooth(P));const L=done.getTotalLength();
+done.style.strokeDasharray=L;done.style.strokeDashoffset=L;
+function lenAt(i){if(!i)return 0;const t=document.createElementNS('http://www.w3.org/2000/svg','path');t.setAttribute('d',smooth(P.slice(0,i+1)));return t.getTotalLength()}
+const ST=[
+ {i:2, m:'1、2', t:'有目標的家訪', pts:['把握春節前後，先列出想對話的人','夥伴互相約定，彼此助攻','讓對方熟悉我們，也了解對方的煩惱'], cx:60, cy:500},
+ {i:7, m:'4、5', t:'本部新人懇談會', pts:['支部長帶領支部夥伴','一個支部男女各挑戰邀約 2 位新朋友'], cx:930, cy:650},
+ {i:15, vis:true},
+ {i:20, m:'7、8', t:'暑期活動・西洋名畫展', pts:['國中歡樂成長營・高中英知研習營 對外邀約','名畫展 北部 7/3 開展・南部 10/21 開展'], cx:110, cy:250},
+ {i:25, m:'9、10', t:'區新人友誼日', pts:['以區為單位','上半年認識的新朋友再相聚','大研新生也一起邀約參加'], cx:1010, cy:380},
+ {i:34, m:'年底', t:'教學考試・地區友好總會', pts:['發揮四部一體的力量，一起衝刺','透過創價家族的連帶，擴大友好對話'], cx:700, cy:30, w:560, sm:1},
+];
+const pinsEl=$('#pins'),cardsEl=$('#cards');
+ST.forEach(o=>{o.L=lenAt(o.i);if(o.vis)return;const [x,y]=P[o.i];
+  const p=document.createElement('div');p.className='pin';p.style.cssText=`left:${x}px;top:${y}px`;pinsEl.appendChild(p);o.pin=p;
+  const c=document.createElement('div');c.className='card'+(o.sm?' sm':'');c.style.cssText=`left:${o.cx}px;top:${o.cy}px;max-width:${o.w||720}px`;
+  c.innerHTML=`<div class="m">${o.m}${/\d$/.test(o.m)?'<small>月</small>':''}</div><div class="t">${o.t}</div><ul class="pts">${o.pts.map(x=>`<li>${x}</li>`).join('')}${o.note?`<li class="note">${o.note}</li>`:''}</ul>`;
+  cardsEl.appendChild(c);o.card=c});
+/* summit flowers */
+const FL=$('#flowers');const fcols=['#FF6FA8','#FFB320','#7B5CFF','#29B3F0','#FF6B4A','#fff'];let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const flowers=[];for(let i=28;i<P.length;i++)for(let j=0;j<6;j++){const [x,y]=P[i];const f=document.createElement('div');f.className='flower';const sz=20+rnd()*18;
+  f.style.cssText=`left:${x+(rnd()-.5)*200}px;top:${y+(rnd()-.4)*110}px;width:${sz}px;height:${sz}px;color:${fcols[Math.floor(rnd()*6)]};transition-delay:${rnd()*.8}s`;
+  f.innerHTML='<svg viewBox="-14 -14 28 28" width="100%" height="100%" style="overflow:visible"><g fill="currentColor" stroke="#fff" stroke-width="1.2"><circle cx="0" cy="-7" r="6"/><circle cx="6.7" cy="-2.2" r="6"/><circle cx="4.1" cy="5.7" r="6"/><circle cx="-4.1" cy="5.7" r="6"/><circle cx="-6.7" cy="-2.2" r="6"/></g><circle r="4" fill="#FFE27A"/></svg>';FL.appendChild(f);flowers.push(f)}
+/* crew */
+const crewEl=$('#crew');const ccols=['--coral','--blue','--green','--sun','--violet','--pink','--sky','--coral','--blue','--green','--sun','--violet'];
+const crew=ccols.map(c=>{const d=document.createElement('div');d.className='cl hide';d.style.color=`var(${c})`;d.innerHTML='<svg><use href="#hiker"/></svg>';crewEl.appendChild(d);return d});
+function placeCrew(toLen,n,cheer){crew.forEach((d,k)=>{if(k<n){const pt=done.getPointAtLength(Math.max(0,toLen-22-k*(n>9?19:24)));d.style.left=pt.x+'px';d.style.top=(pt.y+6)+'px';d.classList.remove('hide');d.classList.toggle('cheer',!!cheer);d.classList.toggle('rest',!cheer)}else d.classList.add('hide')})}
+/* student tags */
+const DEP={g:{n:'國高中部',c:'--green'},u:{n:'大學部',c:'--blue'},r:{n:'研究生部',c:'--violet'}};
+const SG=[
+ {d:'g',k:1,i:4, m:'2、3',t:'國中部幼獅日・高中部鳳雛日',x:330,y:600},
+ {d:'g',k:2,i:20,m:'7、8',t:'暑期活動・班長、鳳雛長任命',x:420,y:360},
+ {d:'g',k:3,i:23,m:'9',t:'國中班長研修會（睽違兩年）',x:1130,y:250},
+ {d:'u',k:4,i:2, m:'1、2',t:'大學會新年心出發',x:60,y:680},
+ {d:'u',k:4,i:5, m:'3',t:'雄鷹會・大研專場座談會',x:470,y:790},
+ {d:'u',k:5,i:7, m:'4、5',t:'作伙來去本部新人懇談會',x:1010,y:770},
+ {d:'u',k:5,i:20,m:'7、8',t:'暑期活動',x:470,y:380},
+ {d:'u',k:5,i:22,m:'8、9',t:'大學會之YA → 區新人友誼日',x:960,y:270},
+ {d:'r',k:6,i:4, m:'2、3',t:'圈讀書會',x:360,y:620},
+ {d:'r',k:6,i:23,m:'9',t:'研究生ON AIR',x:1160,y:290},
+];
+const stagEl=$('#stags'),lg=$('#legend');
+Object.entries(DEP).forEach(([k,v])=>{const s=document.createElement('span');s.style.setProperty('--c',`var(${v.c})`);s.textContent=v.n;s.dataset.d=k;lg.appendChild(s)});
+SG.forEach(o=>{const [x,y]=P[o.i];const dot=document.createElement('div');dot.className='sdot';dot.style.cssText=`left:${x+(o.d==='u'?12:o.d==='r'?-12:0)}px;top:${y+(o.d==='g'?-12:o.d==='r'?10:0)}px;--c:var(${DEP[o.d].c})`;stagEl.appendChild(dot);o.dot=dot;
+  const t=document.createElement('div');t.className='stag';t.style.cssText=`left:${o.x}px;top:${o.y}px;--c:var(${DEP[o.d].c})`;t.innerHTML=`<div class="bx"><div class="mm">${o.m}<small>月</small></div><div class="tt">${o.t}</div></div>`;stagEl.appendChild(t);o.tag=t});
+/* states per visit */
+const V={
+ a:[{r:-1},{r:0,f:0,c:0},{r:0,f:0,c:2},{r:1,f:1,c:4}],
+ b:[{r:2,f:-1,c:4},{r:3,f:3,c:6},{r:3,f:3,c:6,hl:0}],
+ c:[{r:4,f:4,c:9}],
+ d:[{r:5,f:5,c:9},{r:5,f:5,c:12,cheer:1,bloom:1}],
+ s:[{stu:0},{stu:1},{stu:2},{stu:3},{stu:4},{stu:5},{stu:6}],
+};
+function box(x){const w=x.tag.querySelector('.bx').offsetWidth||300,h=x.tag.querySelector('.bx').offsetHeight||70;return {l:x.x-10,t:x.y-10,r:x.x+w+10,b:x.y+h+10}}
+function trailState(key,s,instant){
+  const o=V[key][Math.min(s,V[key].length-1)];const tr=$('#trail');const stu=o.stu!==undefined;
+  tr.classList.toggle('student',stu);
+  $('#trK').textContent=stu?'第二段':'第一段';$('#trH').textContent=stu?'學生部人才培育路線':'兩年三倍擴大的登山路線';
+  lg.style.display=stu?'flex':'none';
+  const r=stu?5:o.r;const toLen=r<0?0:(r===5?L:ST[r].L);
+  done.style.transition=instant?'none':'stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1)';done.style.strokeDashoffset=L-toLen;
+  ST.forEach((x,k)=>{if(x.vis)return;const isF=!stu&&k===o.f;x.pin.classList.toggle('in',k<=r);x.pin.classList.toggle('now',isF);x.card.classList.toggle('in',k<=r);x.card.classList.toggle('past',k<=r&&!isF);
+    x.card.querySelectorAll('.pts li').forEach((li,j)=>li.classList.toggle('hl',isF&&o.hl===j))});
+  $('#tease').classList.toggle('in',!!o.tease);
+  flowers.forEach(f=>f.classList.toggle('in',!!o.bloom));
+  if(stu){crew.forEach(d=>d.classList.add('hide'))}else if(r>=0)placeCrew(toLen,o.c,o.cheer);else crew.forEach(d=>d.classList.add('hide'));
+  const cur=stu?o.stu:0;const curDep=SG.find(x=>x.k===cur);const cd=curDep?curDep.d:null;
+  SG.forEach(x=>{const shown=stu&&x.k<=cur&&cur>0;x.dot.classList.toggle('in',shown);x.tag.classList.toggle('in',shown&&x.d===cd);x.tag.classList.remove('prev')});
+  if(stu&&cur>0){const curBoxes=SG.filter(x=>x.d===cd&&x.k<=cur).map(x=>box(x));
+    const placed=curBoxes.slice();
+    SG.filter(x=>x.d!==cd&&x.k<=cur).sort((a,b)=>b.k-a.k).forEach(x=>{const b=box(x);const hit=placed.some(c=>!(b.r<c.l||b.l>c.r||b.b<c.t||b.t>c.b));if(!hit){x.tag.classList.add('in','prev');placed.push(b)}})}
+  lg.querySelectorAll('span').forEach(sp=>sp.classList.toggle('on',stu&&(sp.dataset.d===cd||SG.some(x=>x.d===sp.dataset.d&&x.k<=cur&&cur>0))));
+}
+
+/* ---------- P8 ---------- */
+const net=$('#net');const hub=[500,370];
+const brs=Array.from({length:7},(_,k)=>{const a=-Math.PI/2+k*2*Math.PI/7;const x=hub[0]+330*Math.cos(a),y=hub[1]+290*Math.sin(a);const b=document.createElement('div');b.className='br';b.style.cssText=`left:${x}px;top:${y}px`;b.textContent='支部';net.appendChild(b);return {el:b,x,y}});
+let dots=[],raf=0;
+function runDrops(){cancelAnimationFrame(raf);dots.forEach(d=>d.el.remove());dots=[];
+  brs.forEach((b,k)=>{for(let j=0;j<2;j++){const el=document.createElement('div');el.className='dot';el.style.background=css(j?'--sun':'--coral');net.appendChild(el);
+    const ang=-Math.PI/2+(k*2+j-.5)/14*Math.PI*2,rr=158+Math.random()*16;dots.push({el,sx:b.x,sy:b.y,tx:hub[0]+rr*Math.cos(ang),ty:hub[1]+rr*Math.sin(ang),t0:performance.now()+400+k*180+j*420})}});
+  if(document.body.classList.contains('shot'))dots.forEach(d=>d.t0=-1e9);
+  const tick=now=>{let busy=false;dots.forEach(d=>{const t=Math.min(1,Math.max(0,(now-d.t0)/1400));if(t<1)busy=true;const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    d.el.style.left=(d.sx+(d.tx-d.sx)*e)+'px';d.el.style.top=(d.sy+(d.ty-d.sy)*e-Math.sin(Math.PI*e)*40)+'px';d.el.style.opacity=now<d.t0?0:1});if(busy)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+hooks.p8=s=>{brs.forEach(b=>b.el.classList.add('in'));$('#p8').classList.toggle('glow',s>=1);if(!dots.length)runDrops()};
+
+/* ---------- P2 ---------- */
+hooks.p2=s=>$('#p2').classList.toggle('split',s>=4);
+/* ---------- P3 ---------- */
+hooks.p3=s=>$('#p3').classList.toggle('st1',s>=1);
+
+/* ---------- P9 timeline ---------- */
+(function(){const tl=$('#p9tl');const W=1420;const x=(m)=>(m-7)/7*W; // months 7..14(=2028/2)
+ for(let m=7;m<=14;m++){const d=document.createElement('div');d.className='mo';d.style.left=x(m)+'px';d.innerHTML=(m>12?(m-12):m)+'<small>月</small>'+(m===13?'<br><small>2028</small>':'');tl.appendChild(d)}
+ const ax=document.createElement('div');ax.className='axis';tl.appendChild(ax);
+ const bar=(a,b,c,t1,t2)=>{const d=document.createElement('div');d.className='bar';d.style.cssText=`left:${x(a)}px;width:${x(b)-x(a)}px;background:${c}`;d.innerHTML=`<div class="a">${t1}</div><div class="b">${t2}</div>`;tl.appendChild(d)};
+ bar(7+2/31,10+11/31,'linear-gradient(100deg,#1E7BE6,#29B3F0)','北部｜台北・國立歷史博物館','7/3 – 10/11');
+ bar(10+20/31,13+16/31,'linear-gradient(100deg,#FF6B4A,#FFB320)','南部｜高雄・創價美術館','10/21 – 2028/1/16');
+ tl.querySelectorAll('.bar')[1].style.top='0px';tl.querySelectorAll('.bar')[0].style.top='0px';
+})();
+
+/* ---------- P10 sources ---------- */
+(function(){const host=$('#src10');const SRC=[['新人懇談會','--sun'],['暑期活動','--green'],['西洋名畫展','--violet'],['壯婦部前輩介紹的青年','--sky'],['你這樣的<b>優秀山友</b>','--coral',1]];
+ const nodes=SRC.map(([t,c,you],k)=>{const d=document.createElement('div');d.className='srcn'+(you?' me':'');d.style.cssText=`top:${245+k*122}px;--c:var(${c})`;d.innerHTML=t;host.appendChild(d);return {d,c,y:245+k*122}});
+ let ds=[],rf=0;
+ hooks.p10=s=>{nodes.forEach(n=>n.d.classList.add('in'));cancelAnimationFrame(rf);ds.forEach(x=>x.el.remove());ds=[];
+   if(s<1)return;const hx=1150,hy=420;
+   nodes.forEach((n,k)=>{for(let j=0;j<4;j++){const el=document.createElement('div');el.className='d10';el.style.background=css(n.c);host.appendChild(el);const ang=Math.PI*(0.62+((k*4+j)/19)*0.76),rr=225;ds.push({el,sx:580,sy:n.y,tx:hx+rr*Math.cos(ang),ty:hy+rr*Math.sin(ang),t0:performance.now()+k*160+j*120})}});
+   if(document.body.classList.contains('shot'))ds.forEach(d=>d.t0=-1e9);
+   const tick=now=>{let busy=false;ds.forEach(d=>{const t=Math.min(1,Math.max(0,(now-d.t0)/1300));if(t<1)busy=true;const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;d.el.style.left=(d.sx+(d.tx-d.sx)*e)+'px';d.el.style.top=(d.sy+(d.ty-d.sy)*e-Math.sin(Math.PI*e)*50)+'px';d.el.style.opacity=now<d.t0?0:1});if(busy)rf=requestAnimationFrame(tick)};rf=requestAnimationFrame(tick)};
+})();
+
+
+/* ---------- P14 recap grid ---------- */
+(function(){const g=$('#grid');const X0=190,W=1290,cw=W/12;const mx=m=>X0+(m-1)*cw;
+ const MH=[];for(let m=1;m<=12;m++){const d=document.createElement('div');d.className='mh';d.style.cssText=`left:${mx(m)+3}px;width:${cw-6}px`;d.innerHTML=m+'<small>月</small>';g.appendChild(d);MH.push(d);
+   const v=document.createElement('div');v.className='vline';v.style.left=mx(m)+'px';g.appendChild(v)}
+ const rows=[{n:'兩年三倍擴大',c:'--coral',y:56,h:150},{n:'國高中部',c:'--green',y:218,h:96},{n:'大學部',c:'--blue',y:326,h:150},{n:'研究生部',c:'--violet',y:488,h:96},{n:'西洋名畫展',c:'--sky',y:596,h:80}];
+ rows.forEach(r=>{const d=document.createElement('div');d.className='rl';d.style.cssText=`top:${r.y}px;height:${r.h}px;--c:var(${r.c})`;d.textContent=r.n;g.appendChild(d)});
+ const R=Object.fromEntries(rows.map(r=>[r.n,r]));
+ const EV=[ // row, m0, m1(inclusive end as decimal), text, step, sub-row(0/1), soft
+  ['兩年三倍擴大',1,2.99,'有目標的家訪',1,0],
+  ['大學部',1,2.99,'大學會新年心出發',2,0],
+  ['國高中部',2,3.99,'幼獅日・鳳雛日',2,0],
+  ['大學部',3,3.99,'雄鷹會・<br>大研專場',2,1],
+  ['研究生部',2,3.99,'圈讀書會',2,0],
+  ['兩年三倍擴大',4,5.99,'本部新人懇談會',3,0],
+  ['大學部',4,5.99,'來去新人懇談會',3,0,1],
+  ['國高中部',6,6.99,'出發式暨<br>區育才日',4,0],
+  ['大學部',6,8.99,'大研統監日',4,1],
+  ['兩年三倍擴大',7,8.99,'暑期活動',5,0],
+  ['國高中部',7,8.99,'國中歡樂成長營・高中英知研習營',5,0],
+  ['大學部',7,7.99,'暑期<br>活動',5,0,1],
+  ['西洋名畫展',7.1,10.35,'北部 7/3–10/11',5,0],
+  ['兩年三倍擴大',9,10.99,'區新人友誼日',6,0],
+  ['大學部',8,9.99,'大學會之YA',6,0],
+  ['國高中部',9,9.99,'國中班長<br>研修會',6,0],
+  ['研究生部',9,9.99,'研究生<br>ON AIR',6,0],
+  ['西洋名畫展',10.66,12.99,'南部 10/21 起',6,0],
+  ['兩年三倍擴大',11,12.99,'教學考試・地區友好總會',7,0],
+ ];
+ const evs=EV.map(([rn,a,b,t,s,sub,soft])=>{const r=R[rn];const subs=rn==='大學部'||rn==='兩年三倍擴大'?2:1;const hh=(r.h-(subs-1)*8)/subs;
+   const d=document.createElement('div');d.className='ev'+(soft?' soft':'');d.style.cssText=`left:${mx(a)+4}px;width:${(b-a+0.01)*cw-8}px;top:${r.y+sub*(hh+8)}px;height:${hh}px;--c:var(${r.c});background:${soft?'#fff':'var('+r.c+')'}`;d.innerHTML=t;if((b-a)<1.2)d.style.fontSize='18px';g.appendChild(d);return {d,s}});
+ const span={1:[1,2],2:[2,3],3:[4,5],4:[6,8],5:[7,8],6:[9,10],7:[11,12]};
+ hooks.p14=s=>{evs.forEach(e=>{e.d.classList.toggle('in',e.s<=s);e.d.classList.toggle('now',e.s===s)});MH.forEach((d,k)=>{const sp=span[s];d.classList.toggle('on',!!sp&&k+1>=sp[0]&&k+1<=sp[1])})};
+})();
+
+/* ---------- P16 confetti ---------- */
+(function(){const c=$('#confetti');const cols=['#FF6B4A','#FFB320','#1E7BE6','#1FB57A','#7B5CFF','#FF6FA8','#29B3F0'];for(let k=0;k<90;k++){const i=document.createElement('i');i.style.cssText=`left:${rnd()*1600}px;background:${cols[k%7]};animation-delay:${rnd()*1.2}s;animation-duration:${2.4+rnd()*1.6}s`;c.appendChild(i)}})();
+
+/* start */
+if(location.hash.endsWith('!'))document.body.classList.add('shot');
+const h=location.hash.match(/(p\d+[a-d]?)(?:-(\d+))?/);if(h){const k=slides.findIndex(s=>s.id===h[1]);if(k>=0){si=k;st=+(h[2]||0)}}
+render(true);
+</script>
+</body>
+</html>
